@@ -3,25 +3,20 @@ use indexmap::IndexMap;
 
 #[aoc_generator(day1)]
 fn parse(input: &str) -> Vec<usize> {
-    input
-        .lines()
-        .map(|n| n.parse().unwrap())
-        .collect()
+    input.lines().map(|n| n.parse().unwrap()).collect()
 }
 
 fn find_3_extremes(input: &[usize], reverse: bool) -> usize {
-    let mut values = input.iter().fold(IndexMap::<usize, usize>::new(), |mut fold, item| {
-        fold.entry(*item).and_modify(|n| *n += 1).or_insert(1);
-        fold
-    });
+    let mut values = input
+        .iter()
+        .fold(IndexMap::<usize, usize>::new(), |mut fold, item| {
+            fold.entry(*item).and_modify(|n| *n += 1).or_insert(1);
+            fold
+        });
 
-    values.sort_unstable_by(|_, v0, _, v1|{
+    values.sort_unstable_by(|_, v0, _, v1| {
         let ord = v0.cmp(v1);
-        if reverse {
-            ord.reverse()
-        } else {
-            ord
-        }
+        if reverse { ord.reverse() } else { ord }
     });
 
     values.keys().take(3).copied().product()
@@ -40,7 +35,7 @@ fn part2(input: &[usize]) -> usize {
 mod tests {
     use super::*;
 
-    const EXAMPLE: &str = indoc::indoc!{"
+    const EXAMPLE: &str = indoc::indoc! {"
         57
         57
         55
@@ -63,7 +58,7 @@ mod tests {
         43
         76
     "};
-    
+
     #[test]
     fn part1_example() {
         assert_eq!(part1(&parse(EXAMPLE)), 186276);

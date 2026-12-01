@@ -1,0 +1,56 @@
+amends "package://github.com/jdx/hk/releases/download/v2.12.0/hk@2.12.0#/Config.pkl"
+import "package://github.com/jdx/hk/releases/download/v2.12.0/hk@2.12.0#/Builtins.pkl"
+// Using a coding agent? See https://hk.jdx.dev/agents
+
+// Puzzle inputs must stay byte-for-byte as downloaded.
+exclude = "input/**"
+
+local rust = new Mapping {
+  ["cargo_fmt"] = Builtins.cargo_fmt
+  ["cargo_clippy"] = (Builtins.cargo_clippy) {
+    // Lint tests too, and treat warnings as errors so they block the commit.
+    check {
+      command =
+        "cargo clippy --manifest-path {{workspace_indicator}} --all-targets --quiet -- -D warnings"
+    }
+    fix {
+      command =
+        "cargo clippy --manifest-path {{workspace_indicator}} --all-targets --fix --allow-dirty --allow-staged --quiet -- -D warnings"
+    }
+    // Run after rustfmt so clippy sees formatted code.
+    depends = "cargo_fmt"
+  }
+}
+
+local hygiene = new Mapping {
+  ["trailing_whitespace"] = Builtins.trailing_whitespace
+  ["newlines"] = Builtins.newlines
+  ["mixed_line_ending"] = Builtins.mixed_line_ending
+  ["check_merge_conflict"] = Builtins.check_merge_conflict
+  ["check_case_conflict"] = Builtins.check_case_conflict
+  ["check_added_large_files"] = Builtins.check_added_large_files
+  ["detect_private_key"] = Builtins.detect_private_key
+  ["pkl_format"] = Builtins.pkl_format
+  // typos and taplo come from mise.toml.
+  ["typos"] = Builtins.typos
+  ["taplo"] = Builtins.taplo
+  ["taplo_format"] = Builtins.taplo_format
+}
+
+// Shared by the implicit `check`, `fix` and `pre-commit` hooks.
+steps {
+  ...rust
+  ...hygiene
+}
+
+hooks {
+  ["pre-push"] {
+    steps {
+      ...rust
+      ["cargo_test"] {
+        glob = List("**/*.rs", "Cargo.toml", "Cargo.lock")
+        check = "cargo test --quiet"
+      }
+    }
+  }
+}
