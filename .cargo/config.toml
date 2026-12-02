@@ -1,0 +1,6 @@
+# cargo-aoc puts its runner crate in target/aoc/aoc-autobuild and depends on
+# this crate via a relative path ("../../.."), which breaks when target/ is an
+# mbx-managed symlink. Naming the target dir explicitly makes mbx leave it as a
+# real directory (compilations are still cached by mbx).
+[build]
+target-dir = "target"

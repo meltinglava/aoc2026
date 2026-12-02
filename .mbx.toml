@@ -1,0 +1,4 @@
+# aoc-runner-derive writes target/aoc/completed.json as a side effect of
+# compiling this crate; a cached (replayed) compile skips that. Compiling local
+# workspace members incrementally bypasses the mbx cache for them only.
+incremental = true
