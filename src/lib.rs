@@ -1,4 +1,5 @@
 mod day1;
+mod day2;
 use nom::{Err as NomErr, error::Error};
 
 extern crate aoc_runner;
