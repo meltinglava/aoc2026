@@ -11,10 +11,12 @@ aoc-runner-derive = "0.3"
 # dp_macro = "0.3.2"
 # good_lp = { version = "1.15.3", features = ["minilp"], default-features = false }
 indexmap = "2.14.2"
-indoc = "2.0.8"
 itertools = "0.15.0"
 # jiff = "1.0.3"
 nom = "8.0.0"
 # nom_locate = "5.0.0"
 # num = "0.4.3"
 # petgraph = "0.8.3"
+
+[dev-dependencies]
+indoc = "2.0.8"
