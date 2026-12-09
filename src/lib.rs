@@ -3,6 +3,7 @@ mod day2;
 mod day3;
 mod day4;
 mod day5;
+mod day6;
 use nom::{Err as NomErr, error::Error};
 
 extern crate aoc_runner;
