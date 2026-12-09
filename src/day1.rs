@@ -21,6 +21,7 @@ fn find_3_extremes(input: &[usize], reverse: bool) -> usize {
 
     values.keys().take(3).copied().product()
 }
+
 #[aoc(day1, part1)]
 fn part1(input: &[usize]) -> usize {
     find_3_extremes(input, true)
